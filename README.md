@@ -11,4 +11,11 @@ current vscode selection and prints it.
 go run github.com/alexatcanva/gitremotelink@latest
 ```
 
+```
+go run github.com/alexatcanva/gitremotelink@latest -h
+Usage of gitremotelink:
+  -main
+        link to the repo's default branch (main/master) instead of the current commit SHA
+```
+
 [clawdybackride]: https://github.com/alexbathome/clawdybackride
