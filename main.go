@@ -5,29 +5,15 @@ package main
 
 import (
 	"context"
-	"flag"
-	"fmt"
+	"log"
 	"os"
 
-	"github.com/alexatcanva/gitremotelink/internal/gitlink"
-
-	"github.com/alexbathome/clawdybackride/client"
-	"github.com/alexbathome/clawdybackride/ide"
+	"github.com/alexatcanva/gitremotelink/internal/gitremotelink"
 )
 
 func main() {
-	useMain := flag.Bool("main", false,
-		"link to the repo's default branch (main/master) instead of the current commit SHA")
-	flag.Parse()
-
-	if err := run(*useMain); err != nil {
-		fmt.Fprintln(os.Stderr, "gitremotelink:", err)
-		os.Exit(1)
-	}
-}
-
-func run(useMain bool) error {
 	ctx := context.Background()
-
-	
+	if err := gitremotelink.Main(ctx, os.Args[1:]); err != nil {
+		log.Fatalf("error: %v", err)
+	}
 }
