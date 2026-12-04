@@ -3,7 +3,7 @@ module github.com/alexatcanva/gitremotelink
 go 1.26.3
 
 require (
-	github.com/alexbathome/clawdybackride v0.0.1
+	github.com/alexbathome/clawdybackride v0.0.3
 	github.com/coder/websocket v1.8.15 // indirect
 )
 
