@@ -16,7 +16,7 @@ func Main(ctx context.Context, args []string) error {
 	ctx, cancel := signal.NotifyContext(ctx, os.Interrupt, os.Kill)
 	defer cancel()
 	var (
-		fs = flag.NewFlagSet("gitremotelink", flag.ContinueOnError)
+		fs = flag.NewFlagSet("gitremotelink", flag.ExitOnError)
 
 		useMain = fs.Bool("main", false, "link to the repo's default branch (main/master) instead of the current commit SHA")
 	)

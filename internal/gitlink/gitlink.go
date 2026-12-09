@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -66,6 +67,13 @@ func Build(absPath string, startLine, endLine int, useDefaultBranch bool) (strin
 		u.Fragment = fmt.Sprintf("L%d-L%d", startLine, endLine)
 	} else {
 		u.Fragment = fmt.Sprintf("L%d", startLine)
+	}
+	if slices.Contains(
+		[]string{".md", ".rst", ".asciidoc", ".adoc"}, filepath.Ext(absPath),
+	) {
+		q := u.Query()
+		q.Add("plain", "1")
+		u.RawQuery = q.Encode()
 	}
 	return u.String(), nil
 }
